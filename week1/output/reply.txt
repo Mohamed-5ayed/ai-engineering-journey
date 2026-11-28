@@ -1,0 +1,1 @@
+A token is a discrete unit—such as a segment of text in AI, a digital asset on a blockchain, or a security credential in computing—that represents specific data, value, or authorization within a system.
