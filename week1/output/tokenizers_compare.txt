@@ -1,0 +1,32 @@
+Sentence: The animal didn't cross the street because it was too tired.
+Hypothesis from Task 9: didn't = 2 pieces, tired = 1 piece
+
+--- BERT (WordPiece) ---
+All tokens (16): ['[CLS]', 'the', 'animal', 'didn', "'", 't', 'cross', 'the', 'street', 'because', 'it', 'was', 'too', 'tired', '.', '[SEP]']
+Content tokens, no specials (14): ['the', 'animal', 'didn', "'", 't', 'cross', 'the', 'street', 'because', 'it', 'was', 'too', 'tired', '.']
+Token ids: [101, 1996, 4111, 2134, 1005, 1056, 2892, 1996, 2395, 2138, 2009, 2001, 2205, 5458, 1012, 102]
+didn't -> ['didn', "'", 't'] (3 pieces)
+tired  -> ['tired'] (1 piece)
+
+--- GPT-2 (BPE) ---
+All tokens (13): ['The', 'Ġanimal', 'Ġdidn', "'t", 'Ġcross', 'Ġthe', 'Ġstreet', 'Ġbecause', 'Ġit', 'Ġwas', 'Ġtoo', 'Ġtired', '.']
+Content tokens, no specials (13): ['The', 'Ġanimal', 'Ġdidn', "'t", 'Ġcross', 'Ġthe', 'Ġstreet', 'Ġbecause', 'Ġit', 'Ġwas', 'Ġtoo', 'Ġtired', '.']
+Token ids: [464, 5044, 1422, 470, 3272, 262, 4675, 780, 340, 373, 1165, 10032, 13]
+didn't -> ['Ġdidn', "'t"] (2 pieces)
+tired  -> ['Ġtired'] (1 piece)
+
+--- T5 (SentencePiece / Unigram) ---
+All tokens (15): ['▁The', '▁animal', '▁didn', "'", 't', '▁cross', '▁the', '▁street', '▁because', '▁it', '▁was', '▁too', '▁tired', '.', '</s>']
+Content tokens, no specials (14): ['▁The', '▁animal', '▁didn', "'", 't', '▁cross', '▁the', '▁street', '▁because', '▁it', '▁was', '▁too', '▁tired', '.']
+Token ids: [37, 2586, 737, 31, 17, 2269, 8, 2815, 250, 34, 47, 396, 7718, 5, 1]
+didn't -> ['▁didn', "'", 't'] (3 pieces)
+tired  -> ['▁tired'] (1 piece)
+
+--- Verdict vs. the hypothesis ---
+BERT (WordPiece): didn't = 3 (NOT 2) | tired = 1 (correct)
+GPT-2 (BPE): didn't = 2 (correct) | tired = 1 (correct)
+T5 (SentencePiece / Unigram): didn't = 3 (NOT 2) | tired = 1 (correct)
+
+Note: the three tokenizers disagree on "didn't" but agree
+on "tired" inside this sentence. Same sentence, same words,
+different splits - that is the point of Task 10.
